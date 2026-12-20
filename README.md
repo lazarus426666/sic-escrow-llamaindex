@@ -37,7 +37,7 @@ async def build_sic_tools(session_factory=None) -> list[FunctionTool]
 async def build_sic_async_tools(session_factory=None) -> list[FunctionTool]
 ```
 
-Both factories connect to the existing `sic-escrow-mcp` server over stdio and return 15 LlamaIndex `FunctionTool` wrappers, one per MCP tool. The wrappers expose sync and async callables.
+Both factories connect to the existing `sic-escrow-mcp` server over stdio and return 15 LlamaIndex `FunctionTool` wrappers, one per upstream MCP tool. The wrappers expose sync and async callables.
 
 ```python
 import asyncio
@@ -63,17 +63,20 @@ Guards are configured by environment variables, not function kwargs.
 - Mutating tools are denied unless `SIC_MCP_ALLOW_WRITES=true`.
 - Task amount caps are enforced via `SIC_MCP_MAX_TASK_USDC` with default `5.0`.
 - `GuardError(tool_name, reason)` is raised on rejection.
-- `redact()` masks raw 64-hex private keys as `[REDACTED]`.
+- `redact()` is a local helper that masks any 64-hex-looking key material as `[REDACTED]`; unlike upstream's env-secret-specific redactor, it may also mask non-secret 32-byte hashes.
 - Amounts are passed on the wire in base units: `1 USDC = 1000000`.
 
 Environment variables used by the integration:
 
 | Variable | Default | Meaning |
 |---|---:|---|
+| `SIC_RPC_URL` | `https://mainnet.base.org` | Required by the upstream MCP server RPC client |
+| `SIC_ESCROW_ADDRESS` | `0x6a156bb17046cb941b79ac7691b242163f98a472` | Required by the upstream MCP server |
+| `SIC_USDC_ADDRESS` | `0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913` | Required by the upstream MCP server |
 | `SIC_MCP_ALLOW_WRITES` | `false` | Enables mutating tools when set to `true` |
 | `SIC_MCP_MAX_TASK_USDC` | `5.0` | Maximum allowed task amount in USDC before guard rejection |
-| `SIC_PRIVATE_KEY` | — | Required for write operations that sign transactions |
-| `SIC_MAINNET` | `false` | Set `SIC_MAINNET=true` to target chain `8453` |
+| `SIC_PRIVATE_KEY` | — | Optional `0x` + 64-hex signer; required for write operations that sign transactions |
+| `SIC_MAINNET` | `false` in code; upstream `server.json` advertises `true` | Upstream code refuses chain `8453` unless `SIC_MAINNET=true`, despite metadata advertising `true` |
 
 Writes require both `SIC_PRIVATE_KEY` and `SIC_MCP_ALLOW_WRITES=true`.
 

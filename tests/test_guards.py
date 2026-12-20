@@ -49,3 +49,65 @@ def test_redact_and_tool_count():
     assert "[REDACTED]" in out
     assert "b" * 40 in out
     assert len(ALL_KNOWN_TOOLS) == 15
+
+
+import sic_llamaindex.tools as tools
+
+
+def test_real_session_factory_passes_current_environment(monkeypatch):
+    captured = {}
+
+    class DummySession:
+        async def initialize(self):
+            return None
+
+    class DummyCM:
+        async def __aenter__(self):
+            return object(), object()
+
+    class DummyClientSession:
+        def __init__(self, read, write):
+            captured["client_session_args"] = (read, write)
+
+        async def initialize(self):
+            captured["initialized"] = True
+
+    class DummyParams:
+        def __init__(self, command, args, env):
+            captured["command"] = command
+            captured["args"] = args
+            captured["env"] = env
+
+    def dummy_stdio_client(params):
+        captured["params"] = params
+        return DummyCM()
+
+    monkeypatch.setenv("SIC_RPC_URL", "https://example-rpc.invalid")
+    monkeypatch.setenv("SIC_ESCROW_ADDRESS", "0x1111111111111111111111111111111111111111")
+    monkeypatch.setenv("SIC_USDC_ADDRESS", "0x2222222222222222222222222222222222222222")
+    monkeypatch.setenv("SIC_MAINNET", "true")
+    monkeypatch.setattr(tools, "_MCP_CMD", ["dummy-cmd", "--flag"])
+
+    import sys
+    import types
+
+    mcp_mod = types.ModuleType("mcp")
+    mcp_mod.ClientSession = DummyClientSession
+    mcp_mod.StdioServerParameters = DummyParams
+    stdio_mod = types.ModuleType("mcp.client.stdio")
+    stdio_mod.stdio_client = dummy_stdio_client
+
+    monkeypatch.setitem(sys.modules, "mcp", mcp_mod)
+    monkeypatch.setitem(sys.modules, "mcp.client", types.ModuleType("mcp.client"))
+    monkeypatch.setitem(sys.modules, "mcp.client.stdio", stdio_mod)
+
+    import asyncio
+    asyncio.run(tools._real_session_factory())
+
+    assert captured["command"] == "dummy-cmd"
+    assert captured["args"] == ["--flag"]
+    assert captured["env"]["SIC_RPC_URL"] == "https://example-rpc.invalid"
+    assert captured["env"]["SIC_ESCROW_ADDRESS"] == "0x1111111111111111111111111111111111111111"
+    assert captured["env"]["SIC_USDC_ADDRESS"] == "0x2222222222222222222222222222222222222222"
+    assert captured["env"]["SIC_MAINNET"] == "true"
+    assert captured["initialized"] is True
