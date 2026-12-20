@@ -5,10 +5,10 @@ MIT-licensed LlamaIndex integration for the `sic-escrow-mcp` stdio MCP server.
 ## Install
 
 ```bash
-pip install sic-escrow-llamaindex
+pip install https://github.com/lazarus426666/sic-escrow-llamaindex/releases/download/v0.1.0/sic_escrow_llamaindex-0.1.0-py3-none-any.whl
 ```
 
-The package is not yet published to PyPI. If you are working from a clone today, use an editable install:
+v0.1.0 is distributed as a GitHub Release wheel (not on PyPI yet). If you are working from a clone today, use an editable install:
 
 ```bash
 pip install -e .
