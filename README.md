@@ -1,5 +1,7 @@
 # sic-escrow-llamaindex
 
+![CI](https://github.com/lazarus426666/sic-escrow-llamaindex/actions/workflows/ci.yml/badge.svg)
+
 MIT-licensed LlamaIndex integration for the `sic-escrow-mcp` stdio MCP server.
 
 ## Install
