@@ -1,9 +1,9 @@
 REAL UPSTREAM RUN 2026-12-20
 Launched inside run_untrusted.sh using:
-/opt/helios-range/supervisor/run_untrusted.sh -- bash -lc 'export npm_config_cache=/tmp/npmcache-real npm_config_update_notifier=false npm_config_fund=false npm_config_audit=false npm_config_progress=false npm_config_loglevel=error npm_config_strict_ssl=false NODE_TLS_REJECT_UNAUTHORIZED=0 HOME=/tmp/untrusted-home-real; mkdir -p /tmp/npmcache-real; exec npx --yes --package=sic-escrow-mcp@0.1.0 sic-escrow-mcp'
+<sandbox>/run_untrusted.sh -- bash -lc 'export npm_config_cache=/tmp/npmcache-real npm_config_update_notifier=false npm_config_fund=false npm_config_audit=false npm_config_progress=false npm_config_loglevel=error npm_config_strict_ssl=false NODE_TLS_REJECT_UNAUTHORIZED=0 HOME=/tmp/untrusted-home-real; mkdir -p /tmp/npmcache-real; exec npx --yes --package=sic-escrow-mcp@0.1.0 sic-escrow-mcp'
 
 Launch variation attempts:
-1) /opt/helios-range/supervisor/run_untrusted.sh -- bash -lc 'export npm_config_cache=/tmp/npmcache npm_config_update_notifier=false npm_config_fund=false npm_config_audit=false npm_config_progress=false npm_config_loglevel=error HOME=/tmp/untrusted-home; mkdir -p /tmp/npmcache; npx -y sic-escrow-mcp@0.1.0 --help'
+1) <sandbox>/run_untrusted.sh -- bash -lc 'export npm_config_cache=/tmp/npmcache npm_config_update_notifier=false npm_config_fund=false npm_config_audit=false npm_config_progress=false npm_config_loglevel=error HOME=/tmp/untrusted-home; mkdir -p /tmp/npmcache; npx -y sic-escrow-mcp@0.1.0 --help'
 stdout:
 
 stderr:
@@ -12,14 +12,14 @@ npm error errno UNABLE_TO_GET_ISSUER_CERT_LOCALLY
 npm error request to https://registry.npmjs.org/sic-escrow-mcp failed, reason: unable to get local issuer certificate
 npm error A complete log of this run can be found in: /tmp/npmcache/_logs/2026-12-20T20_51_23_446Z-debug-0.log
 
-2) /opt/helios-range/supervisor/run_untrusted.sh -- bash -lc 'export npm_config_cache=/tmp/npmcache npm_config_update_notifier=false npm_config_fund=false npm_config_audit=false npm_config_progress=false npm_config_loglevel=error npm_config_strict_ssl=false NODE_TLS_REJECT_UNAUTHORIZED=0 HOME=/tmp/untrusted-home2; mkdir -p /tmp/npmcache; npx --yes --package=sic-escrow-mcp@0.1.0 sic-escrow-mcp --help'
+2) <sandbox>/run_untrusted.sh -- bash -lc 'export npm_config_cache=/tmp/npmcache npm_config_update_notifier=false npm_config_fund=false npm_config_audit=false npm_config_progress=false npm_config_loglevel=error npm_config_strict_ssl=false NODE_TLS_REJECT_UNAUTHORIZED=0 HOME=/tmp/untrusted-home2; mkdir -p /tmp/npmcache; npx --yes --package=sic-escrow-mcp@0.1.0 sic-escrow-mcp --help'
 stdout:
 
 stderr:
 (node:2) Warning: Setting the NODE_TLS_REJECT_UNAUTHORIZED environment variable to '0' makes TLS connections and HTTPS requests insecure by disabling certificate verification.
 (Use `node --trace-warnings ...` to show where the warning was created)
 
-3) /opt/helios-range/supervisor/run_untrusted.sh -- bash -lc 'export npm_config_cache=/tmp/npmcache3 npm_config_update_notifier=false npm_config_fund=false npm_config_audit=false npm_config_progress=false npm_config_loglevel=error npm_config_strict_ssl=false NODE_TLS_REJECT_UNAUTHORIZED=0 HOME=/tmp/untrusted-home3; mkdir -p /tmp/npmcache3 /tmp/packtest && cd /tmp/packtest && npm pack sic-escrow-mcp@0.1.0'
+3) <sandbox>/run_untrusted.sh -- bash -lc 'export npm_config_cache=/tmp/npmcache3 npm_config_update_notifier=false npm_config_fund=false npm_config_audit=false npm_config_progress=false npm_config_loglevel=error npm_config_strict_ssl=false NODE_TLS_REJECT_UNAUTHORIZED=0 HOME=/tmp/untrusted-home3; mkdir -p /tmp/npmcache3 /tmp/packtest && cd /tmp/packtest && npm pack sic-escrow-mcp@0.1.0'
 stdout:
 sic-escrow-mcp-0.1.0.tgz
 stderr:
@@ -41,7 +41,7 @@ Script=/tmp/realrun2/real_run.py
 
 Verbatim Python run output:
 REAL UPSTREAM RUN 2026-12-20
-Launch: /opt/helios-range/supervisor/run_untrusted.sh -- bash -lc 'export npm_config_cache=/tmp/npmcache-real npm_config_update_notifier=false npm_config_fund=false npm_config_audit=false npm_config_progress=false npm_config_loglevel=error npm_config_strict_ssl=false NODE_TLS_REJECT_UNAUTHORIZED=0 HOME=/tmp/untrusted-home-real; mkdir -p /tmp/npmcache-real; exec npx --yes --package=sic-escrow-mcp@0.1.0 sic-escrow-mcp'
+Launch: <sandbox>/run_untrusted.sh -- bash -lc 'export npm_config_cache=/tmp/npmcache-real npm_config_update_notifier=false npm_config_fund=false npm_config_audit=false npm_config_progress=false npm_config_loglevel=error npm_config_strict_ssl=false NODE_TLS_REJECT_UNAUTHORIZED=0 HOME=/tmp/untrusted-home-real; mkdir -p /tmp/npmcache-real; exec npx --yes --package=sic-escrow-mcp@0.1.0 sic-escrow-mcp'
 
 TOOL_SET_VERDICT: PASS
 TOOL_NAMES: ["sic_accept", "sic_assign_worker", "sic_cancel", "sic_claim", "sic_config", "sic_dispute", "sic_finalize", "sic_list_tasks", "sic_post_task", "sic_preview_resolve", "sic_quote", "sic_read_task", "sic_refund", "sic_resolve", "sic_submit"]
