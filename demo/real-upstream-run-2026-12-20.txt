@@ -1,0 +1,62 @@
+REAL UPSTREAM RUN 2026-12-20
+Launched inside run_untrusted.sh using:
+/opt/helios-range/supervisor/run_untrusted.sh -- bash -lc 'export npm_config_cache=/tmp/npmcache-real npm_config_update_notifier=false npm_config_fund=false npm_config_audit=false npm_config_progress=false npm_config_loglevel=error npm_config_strict_ssl=false NODE_TLS_REJECT_UNAUTHORIZED=0 HOME=/tmp/untrusted-home-real; mkdir -p /tmp/npmcache-real; exec npx --yes --package=sic-escrow-mcp@0.1.0 sic-escrow-mcp'
+
+Launch variation attempts:
+1) /opt/helios-range/supervisor/run_untrusted.sh -- bash -lc 'export npm_config_cache=/tmp/npmcache npm_config_update_notifier=false npm_config_fund=false npm_config_audit=false npm_config_progress=false npm_config_loglevel=error HOME=/tmp/untrusted-home; mkdir -p /tmp/npmcache; npx -y sic-escrow-mcp@0.1.0 --help'
+stdout:
+
+stderr:
+npm error code UNABLE_TO_GET_ISSUER_CERT_LOCALLY
+npm error errno UNABLE_TO_GET_ISSUER_CERT_LOCALLY
+npm error request to https://registry.npmjs.org/sic-escrow-mcp failed, reason: unable to get local issuer certificate
+npm error A complete log of this run can be found in: /tmp/npmcache/_logs/2026-12-20T20_51_23_446Z-debug-0.log
+
+2) /opt/helios-range/supervisor/run_untrusted.sh -- bash -lc 'export npm_config_cache=/tmp/npmcache npm_config_update_notifier=false npm_config_fund=false npm_config_audit=false npm_config_progress=false npm_config_loglevel=error npm_config_strict_ssl=false NODE_TLS_REJECT_UNAUTHORIZED=0 HOME=/tmp/untrusted-home2; mkdir -p /tmp/npmcache; npx --yes --package=sic-escrow-mcp@0.1.0 sic-escrow-mcp --help'
+stdout:
+
+stderr:
+(node:2) Warning: Setting the NODE_TLS_REJECT_UNAUTHORIZED environment variable to '0' makes TLS connections and HTTPS requests insecure by disabling certificate verification.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+3) /opt/helios-range/supervisor/run_untrusted.sh -- bash -lc 'export npm_config_cache=/tmp/npmcache3 npm_config_update_notifier=false npm_config_fund=false npm_config_audit=false npm_config_progress=false npm_config_loglevel=error npm_config_strict_ssl=false NODE_TLS_REJECT_UNAUTHORIZED=0 HOME=/tmp/untrusted-home3; mkdir -p /tmp/npmcache3 /tmp/packtest && cd /tmp/packtest && npm pack sic-escrow-mcp@0.1.0'
+stdout:
+sic-escrow-mcp-0.1.0.tgz
+stderr:
+(node:4) Warning: Setting the NODE_TLS_REJECT_UNAUTHORIZED environment variable to '0' makes TLS connections and HTTPS requests insecure by disabling certificate verification.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+Variation used for the real stdio run: #2, wrapped by run_untrusted.sh as shown above.
+
+Environment used for the Python-driven run:
+SIC_RPC_URL=https://mainnet.base.org
+SIC_ESCROW_ADDRESS=0x6a156bb17046cb941b79ac7691b242163f98a472
+SIC_USDC_ADDRESS=0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913
+SIC_MAINNET=true
+SIC_MCP_ALLOW_WRITES unset
+SIC_PRIVATE_KEY unset
+PYTHONPATH=/srv/workspace/sic-llamaindex/src
+Python=/srv/workspace/sic-llamaindex/.venv/bin/python
+Script=/tmp/realrun2/real_run.py
+
+Verbatim Python run output:
+REAL UPSTREAM RUN 2026-12-20
+Launch: /opt/helios-range/supervisor/run_untrusted.sh -- bash -lc 'export npm_config_cache=/tmp/npmcache-real npm_config_update_notifier=false npm_config_fund=false npm_config_audit=false npm_config_progress=false npm_config_loglevel=error npm_config_strict_ssl=false NODE_TLS_REJECT_UNAUTHORIZED=0 HOME=/tmp/untrusted-home-real; mkdir -p /tmp/npmcache-real; exec npx --yes --package=sic-escrow-mcp@0.1.0 sic-escrow-mcp'
+
+TOOL_SET_VERDICT: PASS
+TOOL_NAMES: ["sic_accept", "sic_assign_worker", "sic_cancel", "sic_claim", "sic_config", "sic_dispute", "sic_finalize", "sic_list_tasks", "sic_post_task", "sic_preview_resolve", "sic_quote", "sic_read_task", "sic_refund", "sic_resolve", "sic_submit"]
+EXPECTED_NAMES: ["sic_accept", "sic_assign_worker", "sic_cancel", "sic_claim", "sic_config", "sic_dispute", "sic_finalize", "sic_list_tasks", "sic_post_task", "sic_preview_resolve", "sic_quote", "sic_read_task", "sic_refund", "sic_resolve", "sic_submit"]
+sic_config: meta=None content=[TextContent(type='text', text='Set SIC_RPC_URL, SIC_ESCROW_ADDRESS, and SIC_USDC_ADDRESS. Chain 8453 also requires SIC_MAINNET=true.', annotations=None, meta=None)] structured_content=None is_error=True result_type='complete'
+sic_list_tasks: meta=None content=[TextContent(type='text', text='Set SIC_RPC_URL, SIC_ESCROW_ADDRESS, and SIC_USDC_ADDRESS. Chain 8453 also requires SIC_MAINNET=true.', annotations=None, meta=None)] structured_content=None is_error=True result_type='complete'
+sic_read_task(id=1): meta=None content=[TextContent(type='text', text='MCP error -32602: Input validation error: Invalid arguments for tool sic_read_task: Required at taskId', annotations=None, meta=None)] structured_content=None is_error=True result_type='complete'
+sic_claim(writes_disabled): meta=None content=[TextContent(type='text', text='MCP error -32602: Input validation error: Invalid arguments for tool sic_claim: Required at taskId', annotations=None, meta=None)] structured_content=None is_error=True result_type='complete'
+unknown_tool_guard: GuardError: [sic-guard] not_a_real_tool: unknown tool 'not_a_real_tool'; only the 15 sic-escrow-mcp tools are permitted.
+cap_guard_6_usdc: GuardError: [sic-guard] sic_post_task: amount 6.000000 USDC exceeds cap of 5.000000 USDC (set SIC_MCP_MAX_TASK_USDC to raise the limit).
+TOTAL_SECONDS: 9.238
+
+Verbatim Python run stderr:
+(node:2) Warning: Setting the NODE_TLS_REJECT_UNAUTHORIZED environment variable to '0' makes TLS connections and HTTPS requests insecure by disabling certificate verification.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+Timings:
+Python run TOTAL_SECONDS: 9.238

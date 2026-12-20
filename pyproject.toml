@@ -37,3 +37,4 @@ packages = ["src/sic_llamaindex"]
 pythonpath = ["src"]
 testpaths = ["tests"]
 asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"

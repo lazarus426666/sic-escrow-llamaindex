@@ -8,7 +8,7 @@ MIT-licensed LlamaIndex integration for the `sic-escrow-mcp` stdio MCP server.
 pip install sic-escrow-llamaindex
 ```
 
-If you are working from a clone today, editable install also works:
+The package is not yet published to PyPI. If you are working from a clone today, use an editable install:
 
 ```bash
 pip install -e .
