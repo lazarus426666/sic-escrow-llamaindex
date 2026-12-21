@@ -159,13 +159,7 @@ Offline tests use the in-memory fake session and pass with:
 .venv/bin/python -m pytest -q
 ```
 
-Expected result:
-
-```text
-33 passed
-```
-
-A clean `python -m venv` + `pip install .` install also imports `sic_llamaindex` successfully, and the offline suite passes with 33 tests.
+A clean `python -m venv` + `pip install .` install also imports `sic_llamaindex` successfully.
 
 What the suite covers:
 
@@ -186,6 +180,20 @@ What the suite covers:
 | `observer` | read-only (5) |
 
 Read-only = `sic_config`, `sic_quote`, `sic_list_tasks`, `sic_read_task`, `sic_preview_resolve`. The union of the four allowlists is the full 15-tool set; `ROLE_TOOL_ALLOWLISTS` exposes the mapping.
+
+### BaseToolSpec usage
+
+`SicToolSpec` exposes the same role-scoped tool sets as a LlamaIndex `BaseToolSpec`, so code that expects `spec.spec_functions`, `spec.to_tool_list()` or `spec.to_tool_list_async()` can use the SIC role filters directly:
+
+```python
+from sic_llamaindex import SicToolSpec
+
+spec = SicToolSpec(role="poster")
+print(spec.spec_functions)
+tools = spec.to_tool_list()
+print([tool.metadata.name for tool in tools])
+# Async callers can use: await spec.to_tool_list_async()
+```
 
 ## Releasing to PyPI
 
