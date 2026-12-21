@@ -1,0 +1,33 @@
+# Read-only Base mainnet smoke (no writes, no keys, no transactions). Command: SIC_MAINNET=true python examples/base_readonly_smoke.py
+# Captured 2026-12-21 (UTC) against https://mainnet.base.org (public RPC).
+# Only JSON-RPC methods used: eth_chainId, eth_blockNumber, eth_getCode, eth_call.
+#
+SIC escrow -- read-only Base mainnet smoke
+rpc            : https://mainnet.base.org
+chain_id       : 8453 (expected 8453)
+block          : 73180732
+escrow         : 0x6a156bb17046cb941b79ac7691b242163f98a472
+code size      : 8076 bytes
+nextTaskId     : 10
+owner          : 0xbfca846b085c94c490488d036735ce903da2faaa
+feeBps         : 50
+usdc()         : 0x833589fcd6edb6e08f4c7c32d4f71b54bda02913
+escrow USDC    : 15.000000
+tasks decoded  : 9 of 10
+not found      : 0
+  task  1: status=Accepted amount=0.000000 USDC poster=0xbfca846b085c94c490488d036735ce903da2faaa worker=0xbea03ee7f9fbea92b5443f3deedec2fb7e0c4615
+  task  2: status=Accepted amount=0.000000 USDC poster=0xbfca846b085c94c490488d036735ce903da2faaa worker=0x93be7f04de2fd79379f910f598d13e16e5d8e867
+  task  3: status=Accepted amount=0.000000 USDC poster=0xbfca846b085c94c490488d036735ce903da2faaa worker=0x1088eb47b6fb18160c68be204c1e628c3fd4e8f1
+  task  4: status=Accepted amount=0.000000 USDC poster=0xbfca846b085c94c490488d036735ce903da2faaa worker=0x1088eb47b6fb18160c68be204c1e628c3fd4e8f1
+  task  5: status=Accepted amount=0.000000 USDC poster=0x3bd3110df4e6ee93172db22d5621332baa2a0710 worker=0x226ea74d26e2aa98973dc35ffe7e66fa2e3b2588
+  task  6: status=Assigned amount=15.000000 USDC poster=0xbfca846b085c94c490488d036735ce903da2faaa worker=0x86d8a0aab5538fe023e17b9c500f9310cb7d893d
+  task  7: status=Accepted amount=0.000000 USDC poster=0xbfca846b085c94c490488d036735ce903da2faaa worker=0xdadfabcd87a5e98313d6dbc05958d7572d647f84
+  task  8: status=Accepted amount=0.000000 USDC poster=0xbfca846b085c94c490488d036735ce903da2faaa worker=0x63f1f3c15bf85f6d6dd7097a1ddb81fcab04f862
+  task  9: status=Accepted amount=0.000000 USDC poster=0xfa7d02adf5fc68225e65dbab5af59c483a4aa4b8 worker=0x63f1f3c15bf85f6d6dd7097a1ddb81fcab04f862
+checks:
+  [PASS] chain_is_base
+  [PASS] escrow_has_code
+  [PASS] fee_bps_is_50
+  [PASS] usdc_matches_base
+  [PASS] has_tasks
+RESULT: OK (read-only, no transactions sent)

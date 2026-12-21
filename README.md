@@ -132,6 +132,22 @@ python3 examples/anvil_two_agent_demo.py --execute
 - Observed USDC deltas: poster `-1.000000`, worker `+0.995000`, treasury `+0.005000`, escrow `0.000000`
 - Safety: dry-run by default; refuses non-local RPC unless `SIC_MAINNET=true`; demo defaults use Anvil test keys only; printed keys are redacted
 
+### Read-only Base mainnet smoke check
+
+`examples/base_readonly_smoke.py` verifies the deployed escrow on Base mainnet
+without signing or sending anything: it only issues `eth_chainId`,
+`eth_blockNumber`, `eth_getCode` and `eth_call`, and refuses non-local RPC URLs
+unless `SIC_MAINNET=true` is set (same gate as the demos). Exit codes: `0` all
+checks pass, `2` mainnet gate refused, `3` a check failed.
+
+    SIC_MAINNET=true python examples/base_readonly_smoke.py
+
+It checks `chainId == 8453`, escrow bytecode present, `feeBps == 50`,
+`usdc()` equals Base USDC, and decodes every task returned by `getTask(id)`
+with `amount`, `status`, poster and worker. Captured output:
+`demo/base-readonly-run-2026-12-21.txt` (block 73180686, nextTaskId 10,
+9 tasks decoded, 5/5 checks PASS).
+
 ## Tests
 
 Offline tests use the in-memory fake session and pass with:
