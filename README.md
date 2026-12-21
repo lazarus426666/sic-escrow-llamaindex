@@ -68,19 +68,24 @@ Guards are configured by environment variables, not function kwargs.
 - `redact()` is a local helper that masks any 64-hex-looking key material as `[REDACTED]`; unlike upstream's env-secret-specific redactor, it may also mask non-secret 32-byte hashes.
 - Amounts are passed on the wire in base units: `1 USDC = 1000000`.
 
-Environment variables used by the integration:
+## Environment variables
+
+| Variable | Read by | Default when unset | Purpose |
+| --- | --- | --- | --- |
+| `SIC_MCP_ALLOW_WRITES` | `src/sic_llamaindex/guards.py:126`, `src/sic_llamaindex/agent.py:137` | Write tools stay blocked; agent defaults to read-only mode | Enables mutating tool calls only when set to `true` |
+| `SIC_MCP_MAX_TASK_USDC` | `src/sic_llamaindex/guards.py:117` | Uses `5.0` USDC | Caps task amounts checked by the guard |
+| `SIC_MAINNET` | `examples/anvil_two_agent_demo.py:75`, `examples/mcp_two_agent_demo.py:67` | Non-local RPC URLs are refused | Allows non-local/mainnet RPC URLs in the demos when set to `true` |
+
+The demo MCP client also passes these through to the external `sic-escrow-mcp` server; this package's own Python code does not read them:
 
 | Variable | Default | Meaning |
-|---|---:|---|
-| `SIC_RPC_URL` | `https://mainnet.base.org` | Required by the upstream MCP server RPC client |
-| `SIC_ESCROW_ADDRESS` | `0x6a156bb17046cb941b79ac7691b242163f98a472` | Required by the upstream MCP server |
-| `SIC_USDC_ADDRESS` | `0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913` | Required by the upstream MCP server |
-| `SIC_MCP_ALLOW_WRITES` | `false` | Enables mutating tools when set to `true` |
-| `SIC_MCP_MAX_TASK_USDC` | `5.0` | Maximum allowed task amount in USDC before guard rejection |
+| --- | --- | --- |
+| `SIC_RPC_URL` | `https://mainnet.base.org` | RPC endpoint used by the upstream MCP server |
+| `SIC_ESCROW_ADDRESS` | `0x6a156bb17046cb941b79ac7691b242163f98a472` | SIC escrow contract used by the upstream MCP server |
+| `SIC_USDC_ADDRESS` | `0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913` | USDC token used by the upstream MCP server |
 | `SIC_PRIVATE_KEY` | — | Optional `0x` + 64-hex signer; required for write operations that sign transactions |
-| `SIC_MAINNET` | `false` in code; upstream `server.json` advertises `true` | Upstream code refuses chain `8453` unless `SIC_MAINNET=true`, despite metadata advertising `true` |
 
-Writes require both `SIC_PRIVATE_KEY` and `SIC_MCP_ALLOW_WRITES=true`.
+Writes require both `SIC_PRIVATE_KEY` and `SIC_MCP_ALLOW_WRITES=true`. No variable is required for the default dry-run path.
 
 ## Included tool wrappers
 
@@ -140,6 +145,8 @@ Expected result:
 ```text
 33 passed
 ```
+
+A clean `python -m venv` + `pip install .` install also imports `sic_llamaindex` successfully, and the offline suite passes with 33 tests.
 
 What the suite covers:
 
