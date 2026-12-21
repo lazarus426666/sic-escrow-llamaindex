@@ -123,12 +123,15 @@ The demo exercises the planner -> claim -> submit -> accept -> finalize flow, th
 ## Runnable demo (local Anvil, one command)
 
 ```bash
-anvil --chain-id 31337
-forge script script/DeployLocal.s.sol --rpc-url http://127.0.0.1:8545 --broadcast
-python3 examples/anvil_two_agent_demo.py --execute
+./scripts/run_anvil_demo.sh --execute
+./scripts/run_anvil_demo.sh --execute --with-mcp
+./scripts/run_anvil_demo.sh --execute --with-mcp --with-tests
 ```
 
+The helper script clones the public siccfo/sic-escrow repo at a pinned commit (or uses `--sic-repo PATH`), starts Anvil if needed, deploys from `script/DeployLocal.s.sol` in the upstream checkout via `forge`, runs the demos, and cleans up temporary state. Run `./scripts/run_anvil_demo.sh` with `--help` for options.
+
 - Real transcript: [`demo/anvil-real-run-2026-12-21.txt`](demo/anvil-real-run-2026-12-21.txt)
+- MCP transcript: [`demo/anvil-mcp-run-2026-12-21.txt`](demo/anvil-mcp-run-2026-12-21.txt)
 - Observed USDC deltas: poster `-1.000000`, worker `+0.995000`, treasury `+0.005000`, escrow `0.000000`
 - Safety: dry-run by default; refuses non-local RPC unless `SIC_MAINNET=true`; demo defaults use Anvil test keys only; printed keys are redacted
 
