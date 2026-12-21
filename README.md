@@ -227,7 +227,7 @@ from sic_llamaindex import SicToolSpec
 spec = SicToolSpec(role="observer")          # read-only tool set by default
 tools = spec.to_tool_list()                  # -> list[BaseTool], safe in async code
 
-# e.g. with a LlamaIndex agent (agent/workflow packages are optional extras):
+# e.g. with a LlamaIndex agent (the agent classes ship inside llama-index-core; no API key needed for a dry run):
 # from llama_index.core.agent.workflow import FunctionAgent
 # from llama_index.core.llms import MockLLM
 # agent = FunctionAgent(tools=tools, llm=MockLLM())
