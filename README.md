@@ -135,10 +135,15 @@ Offline tests use the in-memory fake session and pass with:
 .venv/bin/python -m pytest -q
 ```
 
+`tests/test_safety_gates.py` unit-tests the safety gates themselves (offline, no network/no Anvil): dry-run is the default and spawns no subprocess, a non-local `--rpc-url` is refused unless `SIC_MAINNET=true`, printed private keys are redacted, and the MCP write gate env (`SIC_MCP_ALLOW_WRITES=true`, `SIC_MCP_MAX_TASK_USDC=<amount>`) is built only on the `--execute` path.
+
+```
+```
+
 Expected result:
 
 ```text
-8 passed
+18 passed (13 existing guard/tool tests + 5 safety-gate tests)
 ```
 
 ## Releasing to PyPI
