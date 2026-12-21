@@ -215,6 +215,33 @@ Safe by default: the MCP child process is spawned lazily on the first call and r
 is required before any mutating tool is exported, `SIC_PRIVATE_KEY` is stripped from the child env while the
 effective mode is read-only, and `SIC_MCP_MAX_TASK_USDC` is forwarded unchanged.
 
+## Using the tools with a LlamaIndex agent
+
+`SicToolSpec` and `SicMcpToolSpec` expose real LlamaIndex `BaseTool` objects through
+`to_tool_list()` (or `await to_tool_list_async()` when you are already inside an event
+loop), so the list can be handed to any LlamaIndex agent that accepts a tool list:
+
+```python
+from sic_llamaindex import SicToolSpec
+
+spec = SicToolSpec(role="observer")          # read-only tool set by default
+tools = spec.to_tool_list()                  # -> list[BaseTool], safe in async code
+
+# e.g. with a LlamaIndex agent (agent/workflow packages are optional extras):
+# from llama_index.core.agent.workflow import FunctionAgent
+# from llama_index.core.llms import MockLLM
+# agent = FunctionAgent(tools=tools, llm=MockLLM())
+# response = await agent.run("list the open SIC tasks")
+```
+
+- `role` is one of `observer` (5 read-only tools), `worker` (7), `arbiter` (6) or
+  `poster` (12); an unknown role raises `ValueError`.
+- Building the tool list is offline and key-free: nothing spawns a subprocess, opens a
+  socket, or prints a private key until a tool is actually called, and write tools stay
+  withheld unless `SIC_MCP_ALLOW_WRITES=true`.
+- The commented agent lines are documentation: the offline test suite does not import an
+  LLM provider package and never needs an API key.
+
 ## Releasing to PyPI
 
 - GitHub Actions publishes on `v*` tags and also supports manual `workflow_dispatch`.
