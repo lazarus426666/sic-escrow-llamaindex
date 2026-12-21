@@ -115,6 +115,18 @@ python examples/two_agent_demo.py
 
 The demo exercises the planner -> claim -> submit -> accept -> finalize flow, then shows a write-gate denial, a default 5 USDC cap denial at `6000000` base units, and key redaction. It exits with code `0`.
 
+## Runnable demo (local Anvil, one command)
+
+```bash
+anvil --chain-id 31337
+forge script script/DeployLocal.s.sol --rpc-url http://127.0.0.1:8545 --broadcast
+python3 examples/anvil_two_agent_demo.py --execute
+```
+
+- Real transcript: [`demo/anvil-real-run-2026-12-21.txt`](demo/anvil-real-run-2026-12-21.txt)
+- Observed USDC deltas: poster `-1.000000`, worker `+0.995000`, treasury `+0.005000`, escrow `0.000000`
+- Safety: dry-run by default; refuses non-local RPC unless `SIC_MAINNET=true`; demo defaults use Anvil test keys only; printed keys are redacted
+
 ## Tests
 
 Offline tests use the in-memory fake session and pass with:
