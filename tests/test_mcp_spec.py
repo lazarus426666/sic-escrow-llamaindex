@@ -1,5 +1,6 @@
 import asyncio
 import json
+import sys
 from pathlib import Path
 
 import pytest
@@ -12,8 +13,15 @@ from sic_llamaindex.mcp_spec import SicMcpToolSpec
 SERVER = Path(__file__).with_name("fake_mcp_server.py")
 
 
+def _python_bin() -> str:
+    venv_python = Path(".venv/bin/python")
+    if venv_python.exists():
+        return str(venv_python)
+    return sys.executable
+
+
 def _command():
-    return [".venv/bin/python", str(SERVER)]
+    return [_python_bin(), str(SERVER)]
 
 
 def test_no_subprocess_spawned_at_construction():
