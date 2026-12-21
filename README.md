@@ -195,6 +195,26 @@ print([tool.metadata.name for tool in tools])
 # Async callers can use: await spec.to_tool_list_async()
 ```
 
+### MCP stdio spec (`SicMcpToolSpec`)
+
+`SicMcpToolSpec` is a second `BaseToolSpec` that routes every tool call through the published
+`npx -y sic-escrow-mcp` MCP server over JSON-RPC stdio (`initialize` -> `tools/list` -> `tools/call`),
+with the same role allowlists as `SicToolSpec`.
+
+```python
+from sic_llamaindex import SicMcpToolSpec
+
+with SicMcpToolSpec(role="poster") as spec:      # no subprocess started until first tool call
+    print(spec.spec_functions)                   # read-only tools only by default
+    print(spec.skipped_write_tools)              # write tools withheld until writes are enabled
+    tools = spec.to_tool_list()                  # sync + safe inside a running event loop
+    print(tools[0].fn(taskId="1"))               # -> MCP tools/call text result
+```
+
+Safe by default: the MCP child process is spawned lazily on the first call and reused, `SIC_MCP_ALLOW_WRITES=true`
+is required before any mutating tool is exported, `SIC_PRIVATE_KEY` is stripped from the child env while the
+effective mode is read-only, and `SIC_MCP_MAX_TASK_USDC` is forwarded unchanged.
+
 ## Releasing to PyPI
 
 - GitHub Actions publishes on `v*` tags and also supports manual `workflow_dispatch`.

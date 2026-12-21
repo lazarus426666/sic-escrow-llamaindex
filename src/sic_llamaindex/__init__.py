@@ -13,6 +13,7 @@ redact                : strip private keys from strings
 
 from sic_llamaindex.agent import build_sic_agent
 from sic_llamaindex.guards import GuardError, redact
+from sic_llamaindex.mcp_spec import SicMcpToolSpec
 from sic_llamaindex.spec import SicToolSpec
 from sic_llamaindex.tools import build_sic_async_tools, build_sic_tools
 
@@ -21,6 +22,7 @@ __all__ = [
     "build_sic_async_tools",
     "build_sic_agent",
     "SicToolSpec",
+    "SicMcpToolSpec",
     "GuardError",
     "redact",
 ]
