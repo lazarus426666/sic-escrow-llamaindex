@@ -135,16 +135,31 @@ Offline tests use the in-memory fake session and pass with:
 .venv/bin/python -m pytest -q
 ```
 
-`tests/test_safety_gates.py` unit-tests the safety gates themselves (offline, no network/no Anvil): dry-run is the default and spawns no subprocess, a non-local `--rpc-url` is refused unless `SIC_MAINNET=true`, printed private keys are redacted, and the MCP write gate env (`SIC_MCP_ALLOW_WRITES=true`, `SIC_MCP_MAX_TASK_USDC=<amount>`) is built only on the `--execute` path.
-
-```
-```
-
 Expected result:
 
 ```text
-18 passed (13 existing guard/tool tests + 5 safety-gate tests)
+33 passed
 ```
+
+What the suite covers:
+
+- `tests/test_tools.py` — tool layer against the in-memory fake session, plus unknown-tool deny (15-tool allowlist), write gate `SIC_MCP_ALLOW_WRITES`, `SIC_MCP_MAX_TASK_USDC` cap, secret redaction.
+- `tests/test_safety_gates.py` — dry-run is the default and spawns no subprocess, a non-local `--rpc-url` is refused unless `SIC_MAINNET=true`, printed private keys are redacted, and the MCP write gate env is built only on the `--execute` path.
+- `tests/test_negative_paths.py` — self-accept refused, wrong-role calls refused (non-poster accept, non-worker submit, non-party dispute), dispute -> resolve at 0% / 50% / 100%, cancel before claim refunds the poster, refund after completion refused, double-accept / already-terminal task refused, unknown tool denied.
+- `tests/test_roles.py` — least-privilege role-scoped tool builders.
+
+## Role-scoped tools (least privilege)
+
+`sic_llamaindex.roles` exposes `poster_tools()`, `worker_tools()`, `arbiter_tools()` and `observer_tools()`, which wrap the tool factory and filter it to a fixed allowlist per actor, so an agent is only handed the tools its role may call:
+
+| Role | Tools |
+| --- | --- |
+| `poster` | read-only + `sic_post_task`, `sic_assign_worker`, `sic_accept`, `sic_finalize`, `sic_dispute`, `sic_refund`, `sic_cancel` (12) |
+| `worker` | read-only + `sic_claim`, `sic_submit` (7) |
+| `arbiter` | read-only + `sic_resolve` (6) |
+| `observer` | read-only (5) |
+
+Read-only = `sic_config`, `sic_quote`, `sic_list_tasks`, `sic_read_task`, `sic_preview_resolve`. The union of the four allowlists is the full 15-tool set; `ROLE_TOOL_ALLOWLISTS` exposes the mapping.
 
 ## Releasing to PyPI
 
