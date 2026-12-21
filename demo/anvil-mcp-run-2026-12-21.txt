@@ -1,0 +1,15 @@
+PYTHONPATH=src .venv/bin/python examples/mcp_two_agent_demo.py --execute
+before_balances={'poster': 9997000000, 'worker': 2985000, 'treasury': 15000}
+initialize: server={'name': 'sic-escrow', 'version': '0.3.0'}
+tools/list: ['sic_config', 'sic_quote', 'sic_post_task', 'sic_assign_worker', 'sic_resolve', 'sic_claim', 'sic_submit', 'sic_accept', 'sic_dispute', 'sic_refund', 'sic_cancel', 'sic_finalize', 'sic_read_task', 'sic_preview_resolve', 'sic_list_tasks']
+sic_config: args={}
+sic_quote: args={"amountUsdc": "1.0"}
+sic_post_task: args={"amountUsdc": "1.0", "inSeconds": "3600", "spec": "local anvil mcp stdio demo spec"} tx=0xf5f8f967978be626c695ebbfaada26ac2b929fc953fba4507b8d9329c0a71ea8
+sic_claim: args={"taskId": "4"} tx=0xf540772e7fc9569d4c2a14c4baf2c6ef67dd44d6f15394ff6dfef36ec733e355
+sic_submit: args={"taskId": "4", "result": "local anvil mcp stdio demo result"} tx=0xee0d189153a3226287712af63e97fbcc3464d9ba74c4328433ebb69f71b75c0e
+sic_accept: args={"taskId": "4"} tx=0x49cb97277825c190e83cc04423f0c25a573a66326eb030dd5e490cafd0079f0d
+after_balances={'poster': 9996000000, 'worker': 3980000, 'treasury': 20000}
+deltas_raw={'poster': -1000000, 'worker': 995000, 'treasury': 5000}
+delta_assertions=poster -1.000000 worker +0.995000 treasury +0.005000
+taskId=4
+exit_code=0

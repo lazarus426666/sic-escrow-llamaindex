@@ -154,3 +154,18 @@ Expected result:
 ## License
 
 MIT
+
+### MCP stdio demo (calls `sic-escrow-mcp` directly)
+
+The transcript above drives the contracts with `cast`. `examples/mcp_two_agent_demo.py` instead starts the real
+MCP server (`npx -y sic-escrow-mcp`) and speaks MCP JSON-RPC over stdio: `initialize` -> `tools/list` ->
+`sic_config`, `sic_quote`, `sic_post_task`, `sic_claim`, `sic_submit`, `sic_accept`. Needs Node/npm.
+Dry-run by default; add `--execute` to write. Same safety rules (refuses non-local RPC unless `SIC_MAINNET=true`,
+private keys redacted, exact balance deltas asserted).
+
+```
+PYTHONPATH=src python examples/mcp_two_agent_demo.py            # dry run
+PYTHONPATH=src python examples/mcp_two_agent_demo.py --execute  # live on local Anvil
+```
+
+Transcript: [demo/anvil-mcp-run-2026-12-21.txt](demo/anvil-mcp-run-2026-12-21.txt)
