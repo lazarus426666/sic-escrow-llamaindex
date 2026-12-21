@@ -129,6 +129,16 @@ Expected result:
 8 passed
 ```
 
+## Releasing to PyPI
+
+- GitHub Actions publishes on `v*` tags and also supports manual `workflow_dispatch`.
+- One-time PyPI setup: in the PyPI project, go to Publishing and add a GitHub Actions publisher.
+- Owner/user: `lazarus426666`
+- Repository: `sic-escrow-llamaindex`
+- Workflow: `publish.yml`
+- Environment: `pypi`
+- Until Trusted Publishing is configured, install from the GitHub Release wheel URL shown above.
+
 ## License
 
 MIT
