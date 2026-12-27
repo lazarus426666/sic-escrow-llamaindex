@@ -122,18 +122,29 @@ The demo exercises the planner -> claim -> submit -> accept -> finalize flow, th
 
 ## Runnable demo (local Anvil, one command)
 
+Requires Python 3.10+, Git, Foundry (`anvil`, `forge`, `cast`), and Node.js
+with `npx`. The first run needs network access to download the pinned upstream
+contracts, dependencies, and MCP server. No LLM API key is needed.
+
 ```bash
 ./scripts/run_anvil_demo.sh --execute
-./scripts/run_anvil_demo.sh --execute --with-mcp
-./scripts/run_anvil_demo.sh --execute --with-mcp --with-tests
 ```
 
-The helper script clones the public siccfo/sic-escrow repo at a pinned commit (or uses `--sic-repo PATH`), starts Anvil if needed, deploys from `script/DeployLocal.s.sol` in the upstream checkout via `forge`, runs the demos, and cleans up temporary state. Run `./scripts/run_anvil_demo.sh` with `--help` for options.
+The runner uses local Anvil at `http://127.0.0.1:8545` (starts it if needed),
+fetches the public `siccfo/sic-escrow` repo at a pinned commit, installs the
+exact library revisions in `foundry.lock`, and deploys fresh contracts. It
+runs the cast demo and the full `npx -y sic-escrow-mcp@0.1.1` flow, printing
+post → claim → submit → accept and checking the exact USDC payout.
+
+Use `--sic-repo PATH` to reuse a checkout of the pinned upstream commit;
+missing libraries are installed, and existing ones must match the lockfile.
+On NixOS, put a native `solc-0.8.26` (or `solc` reporting version `0.8.26`) on
+`PATH`, or set `FOUNDRY_SOLC` to its absolute path. Run with `--help` for options.
 
 - Real transcript: [`demo/anvil-real-run-2026-12-21.txt`](demo/anvil-real-run-2026-12-21.txt)
 - MCP transcript: [`demo/anvil-mcp-run-2026-12-21.txt`](demo/anvil-mcp-run-2026-12-21.txt)
 - Observed USDC deltas: poster `-1.000000`, worker `+0.995000`, treasury `+0.005000`, escrow `0.000000`
-- Safety: dry-run by default; refuses non-local RPC unless `SIC_MAINNET=true`; demo defaults use Anvil test keys only; printed keys are redacted
+- Safety: dry-run by default; the runner only accepts a loopback RPC endpoint and uses Anvil test keys.
 
 ### Read-only Base mainnet smoke check
 
